@@ -91,7 +91,7 @@ class RemoteASFilterSetMixin(django_filters.FilterSet):
 class BGPPeerTemplateFilterSet(RemoteASFilterSetMixin, TenancyFilterSet, PrimaryModelFilterSet):
     peer_id = django_filters.ModelMultipleChoiceFilter(
         field_name='peers',
-        queryset=BGPScope.objects.all(),
+        queryset=BGPPeer.objects.all(),
         label=_('Peer (ID)'),
     )
     address_family_id = django_filters.ModelMultipleChoiceFilter(
@@ -259,8 +259,8 @@ class BGPScopeFilterSet(TenancyFilterSet, PrimaryModelFilterSet):
 class BGPAddressFamilyFilterSet(TenancyFilterSet, PrimaryModelFilterSet):
     scope_id = django_filters.ModelMultipleChoiceFilter(
         field_name='scope',
-        queryset=Device.objects.all(),
-        label=_('Router (ID)'),
+        queryset=BGPScope.objects.all(),
+        label=_('Scope (ID)'),
     )
     address_family = django_filters.MultipleChoiceFilter(
         choices=BGPAddressFamilyChoices, null_value=None, label=_('Address Family')
@@ -371,7 +371,7 @@ class BGPPeerAddressFamilyFilterSet(PolicyFilterSetMixin, NetBoxModelFilterSet):
     enabled = django_filters.BooleanFilter()
     peer_id = django_filters.ModelMultipleChoiceFilter(
         field_name='peer',
-        queryset=BGPScope.objects.all(),
+        queryset=BGPPeer.objects.all(),
         label=_('Peer (ID)'),
     )
     peer_group_id = django_filters.ModelMultipleChoiceFilter(
