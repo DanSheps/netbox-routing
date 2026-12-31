@@ -30,7 +30,7 @@ class StaticRouteBulkEditForm(NetBoxModelBulkEditForm):
         required=False,
         selector=True,
     )
-    metric = forms.IntegerField(label=_('Metric'), required=False)
+    distance = forms.IntegerField(label=_('Distance'), required=False)
     permanent = forms.ChoiceField(label=_('Permanent'), choices=BOOLEAN_WITH_BLANK_CHOICES, required=False)
 
     description = forms.CharField(label=_('Description'), max_length=200, required=False)
@@ -39,7 +39,7 @@ class StaticRouteBulkEditForm(NetBoxModelBulkEditForm):
     model = StaticRoute
     fieldsets = (
         FieldSet('devices', 'vrf', 'prefix', 'next_hop', name='Route'),
-        FieldSet('metric', 'permanent', name='Attributes'),
+        FieldSet('distance', 'permanent', name='Attributes'),
         FieldSet(
             'description',
         ),
@@ -47,7 +47,7 @@ class StaticRouteBulkEditForm(NetBoxModelBulkEditForm):
     nullable_fields = (
         'devices',
         'vrf',
-        'metric',
+        'distance',
         'permanent',
         'description',
         'comments',

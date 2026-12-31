@@ -42,8 +42,8 @@ class StaticRoute(PrimaryModel):
         null=True,
         help_text='Optional name for this static route',
     )
-    metric = models.PositiveSmallIntegerField(
-        verbose_name='Metric',
+    distance = models.PositiveSmallIntegerField(
+        verbose_name='Distance',
         blank=True,
         default=1,
     )
@@ -66,18 +66,18 @@ class StaticRoute(PrimaryModel):
         'prefix',
         'next_hop',
         'vrf',
-        'metric',
+        'distance',
         'permanent',
     )
 
     prerequisite_models = ('dcim.Device',)
 
     class Meta:
-        ordering = ['vrf', 'prefix', 'metric', 'pk']
+        ordering = ['vrf', 'prefix', 'distance', 'pk']
         constraints = (
             CheckConstraint(
-                condition=Q(Q(metric__lte=255) & Q(metric__gte=0)),
-                name='metric_gte_lte',
+                condition=Q(Q(distance__lte=255) & Q(distance__gte=0)),
+                name='distance_gte_lte',
             ),
         )
 

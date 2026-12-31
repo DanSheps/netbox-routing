@@ -27,7 +27,7 @@ class StaticRouteSerializer(NetBoxModelSerializer):
             'prefix',
             'next_hop',
             'name',
-            'metric',
+            'distance',
             'tag',
             'permanent',
             'description',

@@ -39,7 +39,7 @@ class StaticRouteTestCase(
                 prefix='1.1.1.0/24',
                 next_hop=netaddr.IPAddress('10.10.10.2'),
             ),
-            StaticRoute(name="Route 3", prefix='0.0.0.0/0', next_hop=nh, metric=100),
+            StaticRoute(name="Route 3", prefix='0.0.0.0/0', next_hop=nh, distance=100),
         )
 
         StaticRoute.objects.bulk_create(routes)
@@ -57,7 +57,7 @@ class StaticRouteTestCase(
         }
 
         cls.bulk_edit_data = {
-            'metric': 10,
+            'distance': 10,
         }
 
     def _get_base_url(self):

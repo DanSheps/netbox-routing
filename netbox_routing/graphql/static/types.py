@@ -17,5 +17,5 @@ class StaticRouteType(PrimaryObjectType):
     vrf: Annotated["VRFType", strawberry.lazy('ipam.graphql.types')] | None
     prefix: str | None
     next_hop: str | None
-    metric: int | None
+    distance: int | None
     permanent: bool | None
