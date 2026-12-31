@@ -2,7 +2,7 @@ from django.urls import path, include
 
 from utilities.urls import get_model_urls
 
-from . import views  # noqa F401
+from . import views  # ruff: ignore[unused-import]
 
 app_name = 'netbox_routing'
 
