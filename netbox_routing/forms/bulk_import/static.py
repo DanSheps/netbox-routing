@@ -32,6 +32,7 @@ class StaticRouteImportForm(NetBoxModelImportForm):
             "vrf",
             "prefix",
             "next_hop",
+            "interface_next_hop",
             "metric",
             "permanent",
             "description",
