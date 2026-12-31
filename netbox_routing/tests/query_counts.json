@@ -10,7 +10,7 @@
   "bgppeer:api_list_objects": 17,
   "bgppeer:list_objects_with_permission": 21,
   "bgppeeraddressfamily:api_list_objects": 26,
-  "bgppeeraddressfamily:list_objects_with_permission": 29,
+  "bgppeeraddressfamily:list_objects_with_permission": 28,
   "bgppeertemplate:api_list_objects": 11,
   "bgppeertemplate:list_objects_with_permission": 16,
   "bgppolicytemplate:api_list_objects": 11,

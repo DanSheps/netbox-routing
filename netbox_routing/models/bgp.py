@@ -848,9 +848,14 @@ class BGPPeer(PrimaryModel):
         else:
             peer = self.name or 'Unknown peer'
 
-        if self.remote_as:
-            return f'{peer} ({self.remote_as})'
-        return str(peer)
+        remote = f'{peer} ({self.remote_as})' if self.remote_as else str(peer)
+        if self.scope is None:
+            return remote
+
+        local = self.scope.router.name or self.scope.router
+        if self.scope.vrf:
+            local = f'{local} [{self.scope.vrf}]'
+        return f'{local} → {remote}'
 
     def get_absolute_url(self):
         from django.urls import reverse

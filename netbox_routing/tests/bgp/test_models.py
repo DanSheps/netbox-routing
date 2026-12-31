@@ -250,6 +250,33 @@ class BGPPeerTestCase(BGPScopeMixin, AddressesMixin, TestCase):
         with self.assertRaises(ValidationError):
             instance.full_clean()
 
+    def test_str_with_router(self):
+        instance = self.model(scope=self.scope, peer=self.peer_address, remote_as=self.asn)
+        self.assertEqual(str(instance), f'BGP Router → 10.0.0.1/24 ({self.asn})')
+
+    def test_str_with_router_and_vrf(self):
+        scope = BGPScope.objects.create(router=self.router, vrf=self.vrf)
+        instance = self.model(scope=scope, peer=self.peer_address, remote_as=self.asn)
+        self.assertEqual(str(instance), f'BGP Router [{self.vrf}] → 10.0.0.1/24 ({self.asn})')
+
+    def test_str_with_unnamed_router(self):
+        router = BGPRouter.objects.create(assigned_object=self.interface.device, asn=self.asn)
+        scope = BGPScope.objects.create(router=router)
+        instance = self.model(scope=scope, peer=self.peer_address)
+        self.assertEqual(str(instance), f'{router} → 10.0.0.1/24')
+
+    def test_str_without_scope(self):
+        instance = self.model(peer=self.peer_address, remote_as=self.asn)
+        self.assertEqual(str(instance), f'10.0.0.1/24 ({self.asn})')
+
+    def test_str_with_interface(self):
+        instance = self.model(scope=self.scope, interface=self.interface, remote_as=self.asn)
+        self.assertEqual(str(instance), f'BGP Router → Ethernet1 ({self.asn})')
+
+    def test_str_without_remote_as(self):
+        instance = self.model(scope=self.scope, peer=self.peer_address)
+        self.assertEqual(str(instance), 'BGP Router → 10.0.0.1/24')
+
 
 class BGPPeerAddressFamilyTestCase(BGPPeerMixin, BGPAddressFamilyMixin, TestCase):
     model = BGPPeerAddressFamily
@@ -268,6 +295,7 @@ class BGPPeerAddressFamilyTestCase(BGPPeerMixin, BGPAddressFamilyMixin, TestCase
         self.assertIsInstance(instance, self.model)
         self.assertEqual(instance.assigned_object, self.peer)
         self.assertEqual(instance.address_family, self.af)
+        self.assertEqual(str(instance), f'BGP Router → 10.0.0.1/24 ({self.af})')
 
     def test_unique_together(self):
         instance = self.model(
