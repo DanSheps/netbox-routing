@@ -22,7 +22,7 @@ class StaticRouteTestCase(TestCase):
                 'vrf': None,
                 'prefix': '0.0.0.0/0',
                 'next_hop': '10.10.10.1',
-                'metric': 1,
+                'distance': 1,
             }
         )
         self.assertTrue(form.is_valid())
