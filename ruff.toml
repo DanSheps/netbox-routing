@@ -6,24 +6,43 @@ target-version = "py310"
 output-format = "github"
 
 [lint]
-extend-select = ["E1", "E2", "E3", "E501", "W"]
-ignore = ["I001", "RUF012", "RUF022", "SIM102", "UP006", "UP007", "F403", "F405"]
+extend-select = ["E1", "E2", "E3", "line-too-long", "W"]
+ignore = [
+    "unsorted-imports",
+    "mutable-class-default",
+    "unsorted-dunder-all",
+    "collapsible-if",
+    "non-pep585-annotation",
+    "non-pep604-annotation-union",
+    "star-import",
+    "possibly-undefined-name-with-star-import",
+]
 preview = true
 
 [lint.per-file-ignores]
-"template_code.py" = ["E501"]
-"netbox_routing/graphql/filter_mixins.py" = ["F821", "RUF009"]
-"netbox_routing/graphql/bgp/types.py" = ["F821", ]
-"netbox_routing/graphql/community/types.py" = ["F821", ]
-"netbox_routing/graphql/eigrp/types.py" = ["F821", ]
-"netbox_routing/graphql/isis/types.py" = ["F821", ]
-"netbox_routing/graphql/objects/types.py" = ["F821", ]
-"netbox_routing/graphql/ospf/types.py" = ["F821", ]
-"netbox_routing/graphql/static/types.py" = ["F821", ]
-"netbox_routing/graphql/types_mixin.py" = ["F821", ]
-"netbox_routing/management/commands/migrate-netbox-bgp.py" = ["N999", "SIM114", "SIM210", "TRY002", "TRY201", ]
-"netbox_routing/tests/base.py" = ["SIM114", "PLW0127", "BLE001", ]
-"netbox_routing/migrations/*" = ["E501"]
+"template_code.py" = ["line-too-long"]
+"netbox_routing/graphql/filter_mixins.py" = ["undefined-name", "function-call-in-dataclass-field-default"]
+"netbox_routing/graphql/bgp/types.py" = ["undefined-name"]
+"netbox_routing/graphql/community/types.py" = ["undefined-name"]
+"netbox_routing/graphql/eigrp/types.py" = ["undefined-name"]
+"netbox_routing/graphql/isis/types.py" = ["undefined-name"]
+"netbox_routing/graphql/objects/types.py" = ["undefined-name"]
+"netbox_routing/graphql/ospf/types.py" = ["undefined-name"]
+"netbox_routing/graphql/static/types.py" = ["undefined-name"]
+"netbox_routing/graphql/types_mixin.py" = ["undefined-name"]
+"netbox_routing/management/commands/migrate-netbox-bgp.py" = [
+    "invalid-module-name",
+    "if-with-identical-branches",
+    "if-expr-with-true-false",
+    "raise-exception-or-base-exception",
+    "verbose-raise",
+]
+"netbox_routing/tests/base.py" = [
+    "if-with-identical-branches",
+    "self-assigning-variable",
+    "catch-exception-or-base-exception",
+]
+"netbox_routing/migrations/*" = ["line-too-long"]
 
 [format]
 quote-style = "single"
