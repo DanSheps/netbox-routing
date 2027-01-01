@@ -132,7 +132,7 @@ class BGPSettingMixin:
         obj = super().save(*args, **kwargs)
 
         for key, name in BGPSettingChoices.CHOICES:
-            value = settings.get(key, None)
+            value = settings.get(key)
             setting = BGPSetting.objects.filter(
                 assigned_object_type=self.get_assigned_object_type(),
                 assigned_object_id=self.get_assigned_object_id(),
