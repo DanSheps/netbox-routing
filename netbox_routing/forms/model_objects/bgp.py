@@ -754,6 +754,24 @@ class BGPPeerForm(BGPSettingMixin, TenancyForm, PrimaryModelForm):
         selector=True,
         label=_('Interface'),
     )
+    source = DynamicModelChoiceField(
+        queryset=IPAddress.objects.all(),
+        required=False,
+        selector=True,
+        label=_('Source'),
+    )
+    peer_group = DynamicModelChoiceField(
+        queryset=BGPPeerTemplate.objects.all(),
+        required=False,
+        selector=True,
+        label=_('Peer Group'),
+    )
+    peer_session = DynamicModelChoiceField(
+        queryset=BGPSessionTemplate.objects.all(),
+        required=False,
+        selector=True,
+        label=_('Peer Session'),
+    )
     remote_as = DynamicModelChoiceField(
         queryset=ASN.objects.all(),
         required=False,
@@ -784,8 +802,10 @@ class BGPPeerForm(BGPSettingMixin, TenancyForm, PrimaryModelForm):
                 FieldSet('peer', name=_('Peer')),
                 FieldSet('device', 'interface', name=_('Interface')),
             ),
+            'source',
             name=_('Peer'),
         ),
+        FieldSet('peer_group', 'peer_session', name=_('Templates')),
         FieldSet('remote_as', 'remote_as_list', 'local_as', name=_('ASNs')),
         FieldSet('enabled', 'bfd', 'password', 'ttl', name=_('Peer Settings')),
         FieldSet('tenant_group', 'tenant', name=_('Tenancy')),
@@ -798,6 +818,9 @@ class BGPPeerForm(BGPSettingMixin, TenancyForm, PrimaryModelForm):
             'scope',
             'peer',
             'interface',
+            'source',
+            'peer_group',
+            'peer_session',
             'remote_as',
             'remote_as_list',
             'local_as',

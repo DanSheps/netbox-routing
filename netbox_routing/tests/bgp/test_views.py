@@ -164,11 +164,33 @@ class BGPPeerTestCase(
         cls.model.objects.bulk_create(items)
 
         peer = IPAddress.objects.create(address=netaddr.IPNetwork('10.0.0.7/24'))
+        source = IPAddress.objects.create(address=netaddr.IPNetwork('10.0.0.8/24'))
+        peer_group = BGPPeerTemplate.objects.create(name='Peer Group')
+        peer_session = BGPSessionTemplate.objects.create(name='Peer Session')
         cls.form_data = {
             'name': 'BGP Peer: 10.0.0.7/24',
             'scope': cls.scope.pk,
             'peer': peer.pk,
+            'source': source.pk,
+            'peer_group': peer_group.pk,
+            'peer_session': peer_session.pk,
         }
+
+    def test_edit_form_renders_source_and_templates(self):
+        self.add_permissions('netbox_routing.change_bgppeer')
+        names = ('source', 'peer_group', 'peer_session')
+        peer = self.model.objects.first()
+        for name in names:
+            setattr(peer, f'{name}_id', self.form_data[name])
+        peer.save()
+
+        response = self.client.get(self._get_url('edit', peer))
+
+        self.assertHttpStatus(response, 200)
+        for name in names:
+            with self.subTest(field=name):
+                self.assertContains(response, f'name="{name}"', count=1)
+                self.assertEqual(response.context['form'][name].value(), self.form_data[name])
 
 
 class BGPPeerAddressFamilyTestCase(
