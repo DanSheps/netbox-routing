@@ -67,6 +67,15 @@ class StaticRouteTestCase(IPAddressFieldMixin, APIViewTestCases.APIViewTestCase)
             f'{len(missing)} row(s) out of {len(expected_ids)}',
         )
 
+    def test_create_with_invalid_next_hop(self):
+        self.add_permissions('netbox_routing.add_staticroute')
+        url = reverse('plugins-api:netbox_routing-api:staticroute-list')
+
+        # Neither next hop, then a malformed address
+        for data in ({'prefix': '10.0.0.0/8'}, {'prefix': '10.0.0.0/8', 'next_hop': 'invalid'}):
+            response = self.client.post(url, data, format='json', **self.header)
+            self.assertEqual(response.status_code, status.HTTP_400_BAD_REQUEST)
+
     @classmethod
     def setUpTestData(cls):
         device = create_test_device(name='Test Device')
@@ -110,6 +119,15 @@ class StaticRouteTestCase(IPAddressFieldMixin, APIViewTestCases.APIViewTestCase)
                 'vrf': None,
                 'prefix': '1.1.1.0/24',
                 'next_hop': '10.10.10.1',
+                'distance': 1,
+                'permanent': True,
+            },
+            {
+                'name': 'Null route',
+                'devices': [device.pk],
+                'vrf': None,
+                'prefix': '10.0.0.0/8',
+                'interface_next_hop': 'Null0',
                 'distance': 1,
                 'permanent': True,
             },

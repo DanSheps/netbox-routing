@@ -33,6 +33,7 @@ class StaticRouteTestCase(TestCase):
                 next_hop=netaddr.IPAddress('10.10.10.2'),
             ),
             StaticRoute(name="Route 3", prefix='0.0.0.0/0', next_hop=nh, distance=100),
+            StaticRoute(name="Route 4", prefix='10.0.0.0/8', interface_next_hop='Null0', distance=200),
         )
 
         StaticRoute.objects.bulk_create(routes)
@@ -64,6 +65,14 @@ class StaticRouteTestCase(TestCase):
     def test_next_hop(self):
         params = {'next_hop': '10.10.10.1'}
         self.assertEqual(self.filterset(params, self.queryset).qs.count(), 2)
+
+    def test_interface_next_hop(self):
+        params = {'interface_next_hop': ['Null0']}
+        self.assertEqual(self.filterset(params, self.queryset).qs.count(), 1)
+
+    def test_q_interface_next_hop(self):
+        params = {'q': 'null'}
+        self.assertEqual(self.filterset(params, self.queryset).qs.count(), 1)
 
     def test_distance(self):
         params = {'distance': [1]}
