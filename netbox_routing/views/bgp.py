@@ -1,3 +1,4 @@
+from django.contrib.contenttypes.prefetch import GenericPrefetch
 from django.utils.translation import gettext_lazy as _
 
 from extras.ui.panels import TagsPanel
@@ -621,7 +622,15 @@ class BGPPeerAddressFamiliesView(ObjectChildrenView):
 #
 @register_model_view(BGPPeerAddressFamily, name='list', path='', detail=False)
 class BGPPeerAddressFamilyListView(ObjectListView):
-    queryset = BGPPeerAddressFamily.objects.all()
+    queryset = BGPPeerAddressFamily.objects.prefetch_related(
+        GenericPrefetch(
+            'assigned_object',
+            [
+                BGPPeer.objects.select_related('scope__router', 'scope__vrf', 'peer', 'interface', 'remote_as'),
+                BGPPeerTemplate.objects.all(),
+            ],
+        ),
+    )
     filterset = BGPPeerAddressFamilyFilterSet
     filterset_form = BGPPeerAddressFamilyFilterForm
     table = BGPPeerAddressFamilyTable
