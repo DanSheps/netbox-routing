@@ -57,6 +57,7 @@ class StaticRouteFilterSet(NetBoxModelFilterSet):
             'prefix',
             'metric',
             'next_hop',
+            'interface_next_hop',
         )
 
     def search(self, queryset, name, value):
@@ -68,6 +69,7 @@ class StaticRouteFilterSet(NetBoxModelFilterSet):
             | Q(vrf__rd__icontains=value)
             | Q(prefix__icontains=value)
             | Q(next_hop__icontains=value)
+            | Q(interface_next_hop__icontains=value)
             | Q(name__icontains=value)
         )
         return queryset.filter(qs_filter).distinct()
