@@ -1,7 +1,7 @@
 from django.db import models
 from django.db.models import CheckConstraint, Q
 from django.urls import reverse
-from django.utils.translation import gettext as _
+from django.utils.translation import gettext_lazy as _
 from django.core.exceptions import ValidationError
 
 from ipam.fields import IPNetworkField
@@ -43,9 +43,12 @@ class StaticRoute(PrimaryModel):
         help_text='Optional name for this static route',
     )
     distance = models.PositiveSmallIntegerField(
-        verbose_name='Distance',
+        verbose_name='Distance (Metric)',
         blank=True,
         default=1,
+        help_text=_(
+            'The Administrative Distance for the static route.  This is referred to as Metric by some Network OSes.'
+        ),
     )
     permanent = models.BooleanField(
         default=False,

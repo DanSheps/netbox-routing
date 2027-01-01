@@ -24,7 +24,13 @@ class Migration(migrations.Migration):
         migrations.AlterField(
             model_name='staticroute',
             name='distance',
-            field=models.PositiveSmallIntegerField(blank=True, default=1, verbose_name='Distance'),
+            field=models.PositiveSmallIntegerField(
+                blank=True,
+                default=1,
+                help_text='The Administrative Distance for the static route.  '
+                'This is referred to as Metric by some Network OSes.',
+                verbose_name='Distance (Metric)',
+            ),
         ),
         migrations.AddConstraint(
             model_name='staticroute',
